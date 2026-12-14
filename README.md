@@ -19,7 +19,51 @@ Step 5: Plot the magnitude spectrum with x-label and y-label with suitable title
 Step 6: Terminate the program.
 
 ## PROGRAM: 
+```
 
+clc;
+clear all;
+close all;
+
+Wc1 = input('Enter the value of Wc1 = ');
+Wc2 = input('Enter the value of Wc2 = ');
+N = input('Enter the value of N = ');
+
+alpha = (N-1)/2;
+n = 0:N-1;
+m = n-alpha;
+
+% Band Pass Filter Coefficients
+hd = (sin(Wc2*m)-sin(Wc1*m))./(pi*m);
+hd(alpha+1) = (Wc2-Wc1)/pi;
+
+% Bartlett Window Sequence
+wh = 1-abs(m)/alpha;
+
+% Windowed Filter Coefficients
+hn = hd.*wh;
+
+% Magnitude Spectrum
+w = 0:0.01:pi;
+h = freqz(hn,1,w);
+
+plot(w/pi,abs(h));
+xlabel('Normalized Frequency');
+ylabel('Magnitude');
+title('Magnitude Spectrum of BPF using Bartlett Window');
+grid on;
+
+disp('Ideal Filter Coefficients hd = ');
+disp(hd);
+
+disp('Bartlett Window wh = ');
+disp(wh);
+
+disp('Final Filter Coefficients hn = ');
+disp(hn);
+
+```
 ## OUTPUT:
+<img width="562" height="506" alt="dsp_exp_5" src="https://github.com/user-attachments/assets/223e998b-bdaf-46b9-905a-a1ed9c6b2ab2" />
 
 ## RESULT:
